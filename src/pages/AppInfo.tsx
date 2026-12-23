@@ -40,10 +40,31 @@ const FEATURES = [
 ];
 
 const SHOTS = [
-  { src: shot("home"), alt: "SoloRift home screen with Goldfish and Practice modes", caption: "Pick a mode", portrait: true },
+  { src: shot("home"), alt: "SoloRift home screen with Goldfish, Practice and Meta analysis", caption: "Practise or check the meta", portrait: true },
   { src: shot("decks"), alt: "My Decks screen showing an imported Kennen deck marked legal", caption: "Your decks, ready to practise", portrait: true },
   { src: shot("practice"), alt: "Two-player practice board with runes, battlefields and status markers", caption: "Practice on the full board", portrait: false },
   { src: shot("odds"), alt: "Draw odds panel showing per-turn chances and a combined total", caption: "Check your draw odds", portrait: false },
+];
+
+const META_SHOTS = [
+  {
+    src: shot("meta-tiers"),
+    alt: "Meta analysis tier list showing each Legend's expected match win rate and share of the field",
+    title: "Tier list",
+    text: "Legends ranked by expected match win rate, with their best and worst matchups and share of the field.",
+  },
+  {
+    src: shot("meta-matchups"),
+    alt: "Matchup grid showing each Legend's chance to beat the others and the matches behind each number",
+    title: "Matchups",
+    text: "Each Legend's chance against the others, with the number of matches behind every figure.",
+  },
+  {
+    src: shot("meta-calculator"),
+    alt: "Tournament calculator set to 128 players, listing the Legends most likely to reach the top 8",
+    title: "Tournament calculator",
+    text: "Enter the event size, your target result and the field you expect to see which Legends give you the best chance.",
+  },
 ];
 
 const FAQ = [
@@ -80,7 +101,8 @@ export function AppInfo() {
           </div>
           <p className="mt-6 max-w-prose text-base leading-relaxed text-muted sm:text-lg">
             Test a deck, goldfish an opening, or play both sides of a matchup on a full Riftbound board. SoloRift tracks
-            runes, battlefields, status markers and draw odds so you can practise anywhere, no opponent needed.
+            runes, battlefields, status markers and draw odds so you can practise anywhere, no opponent needed. Then
+            check the tournament meta to decide what to bring.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <AppStoreBadge />
@@ -114,6 +136,40 @@ export function AppInfo() {
         </ul>
       </section>
 
+      {/* Meta analysis */}
+      <section aria-labelledby="meta" className="py-10 sm:py-14">
+        <div className="flex flex-wrap items-center gap-3">
+          <h2 id="meta" className="font-display text-2xl font-semibold sm:text-3xl">
+            Meta analysis
+          </h2>
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">New · Beta</span>
+        </div>
+        <p className="mt-2 max-w-prose text-muted">
+          See what's winning at tournaments of 50 or more players, and work out what to bring to your next one. Free for everyone.
+        </p>
+        <ul className="mt-8 grid gap-10 sm:grid-cols-3 sm:gap-6">
+          {META_SHOTS.map((s) => (
+            <li key={s.src}>
+              <div className="mx-auto w-full max-w-[280px]">
+                <Phone src={s.src} alt={s.alt} />
+              </div>
+              <h3 className="mt-4 text-center text-base font-semibold">{s.title}</h3>
+              <p className="mx-auto mt-1 max-w-[280px] text-center text-sm leading-relaxed text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-center text-xs text-faint">
+          Data provided by{" "}
+          <a href="https://topdeck.gg" target="_blank" rel="noopener noreferrer" className="underline">
+            TopDeck.gg
+          </a>{" "}
+          and{" "}
+          <a href="https://boundrift.com" target="_blank" rel="noopener noreferrer" className="underline">
+            BoundRift
+          </a>
+        </p>
+      </section>
+
       {/* Screenshots */}
       <section aria-labelledby="screens" className="py-10 sm:py-14">
         <h2 id="screens" className="font-display text-2xl font-semibold sm:text-3xl">
@@ -140,7 +196,7 @@ export function AppInfo() {
           <Tier
             name="Free"
             blurb="Everything you need to try it out."
-            items={["Goldfish and two-player practice", "2 deck slots", "Deck list import and legality check", "Daily allowance of practice turns"]}
+            items={["Goldfish and two-player practice", "2 deck slots", "Deck list import and legality check", "Meta analysis and tournament calculator", "Daily allowance of practice turns"]}
           />
           <Tier
             name="Premium"
